@@ -1,0 +1,13 @@
+<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="afj-nav-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#c4934e" />
+              <stop offset="50%" stop-color="#c17c52" />
+              <stop offset="100%" stop-color="#b54a56" />
+            </linearGradient>
+          </defs>
+          <!-- Africa Silhouette Outline -->
+          <path d="M42 12C36 14 30 18 26 23C22 28 20 33 21 38C22 41 24 43 25 46C26 50 25 54 26 58C28 64 33 70 38 74C42 77 46 82 48 87C49 89 51 89 52 87C54 81 58 75 62 70C65 66 69 61 71 56C74 48 73 40 70 33C67 27 62 21 56 16C52 13 47 11 42 12Z" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+          <!-- AFJ Monogram with Brand Gradient -->
+          <text x="50" y="62" font-family="'Inter', sans-serif" font-weight="900" font-size="34" fill="url(#afj-nav-grad)" text-anchor="middle" letter-spacing="-1">AFJ</text>
+        </svg>

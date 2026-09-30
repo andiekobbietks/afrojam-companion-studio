@@ -1,0 +1,13 @@
+# secrets — the encode worker reads /etc/afrojam-worker.env on its host;
+# local env copies must never be committed
+.env
+.env.*
+!.env.example
+
+*.log
+.DS_Store
+Thumbs.db
+
+# local encode outputs (deliverables live in R2, linked from Supabase)
+outputs/
+node_modules/
