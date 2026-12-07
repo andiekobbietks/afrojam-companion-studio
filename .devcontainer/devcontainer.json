@@ -1,0 +1,31 @@
+{
+	"name": "AfroJam Companion Studio",
+	"image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+	"features": {
+		"ghcr.io/devcontainers/features/common-utils:2": {
+			"installZsh": "false"
+		},
+		"ghcr.io/devcontainers/features/node:1": {
+			"version": "lts"
+		},
+		"ghcr.io/devcontainers/features/python:1": {
+			"version": "3.12"
+		}
+	},
+	"forwardPorts": [8000],
+	"portsAttributes": {
+		"8000": {
+			"label": "AfroJam studio (python http.server)",
+			"onAutoForward": "ignore"
+		}
+	},
+	"postCreateCommand": "sudo apt-get update && sudo apt-get install -y ffmpeg jq awscli && echo 'AfroJam Codespace ready. Set Codespaces secrets (SUPABASE_URL, SUPABASE_SERVICE, R2_*) before running the worker.'",
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"ms-python.python",
+				"esbenp.prettier-vscode"
+			]
+		}
+	}
+}

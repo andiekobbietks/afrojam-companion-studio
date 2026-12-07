@@ -97,6 +97,39 @@ tax anywhere in the stack.
 - **1-click field studio** — pin AfroJam to the home screen:
   fullscreen, offline-cached shell, instant camera-card access.
 
+## GitHub Codespaces (disposable cloud workspace)
+
+This repo is Codespaces-ready (`.devcontainer/devcontainer.json`):
+base Ubuntu image plus Node LTS, Python 3.12, and post-create
+install of `ffmpeg`, `jq`, and `awscli`. Port 8000 is forwarded for
+the local static server.
+
+Open it from the repo page: **Code → Codespaces → Create codespace
+on main**. The container is disposable — close it and the
+environment is gone; nothing bulky persists on your machine.
+
+**Secrets (the cloud equivalent of DPAPI):** on Windows this class
+of credential is protected by DPAPI (encrypted at rest, bound to
+user/machine). In a Codespace the equivalent is GitHub's encrypted
+secrets store: Settings → Secrets and variables → Codespaces.
+Secrets are stored encrypted by GitHub, scoped to this repo, and
+injected as environment variables into codespace terminals at
+runtime — never written into the repo or the container image, and
+revocable per secret. Set the names listed in `.env.example`
+(`SUPABASE_URL`, `SUPABASE_SERVICE`, `R2_ENDPOINT`,
+`R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_PUBLIC_BASE`) there,
+then run `./afrojam_worker.sh` — it reads the environment directly
+and falls back to `/etc/afrojam-worker.env` only when present.
+On a long-lived Linux host the equivalent remains that env file
+with `chmod 600`.
+
+Serve the app inside the Codespace:
+
+```bash
+python3 -m http.server 8000
+# open the forwarded 8000 port URL from the Ports tab
+```
+
 ## Run it
 
 Static demo (sandbox mode, zero setup):
