@@ -1,0 +1,4 @@
+# AfroJam Companion Studio — private demo instance.
+# Do not crawl or index this site.
+User-agent: *
+Disallow: /
