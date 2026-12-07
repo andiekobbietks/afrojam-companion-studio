@@ -118,6 +118,91 @@ in `/etc/afrojam-worker.env` on the encode host (chmod 600) —
 Secrets never enter this repo: `.env` files are gitignored and the
 worker reads its environment from the host only.
 
+## Live on GitHub Pages
+
+**Live:** https://andiekobbietks.github.io/afrojam-companion-studio/
+
+The published site is this repo's `main` branch served as a static
+site (legacy Pages build from `/`). Push to `main` → the live site
+rebuilds. No build step: `index.html` at the root is the app.
+
+What going live unlocks:
+
+- Anyone can open the studio landing/demo from the URL — no install,
+  no local server.
+- Sandbox mode runs with zero setup (landing, guided tour, demo clip
+  flows).
+- The PWA is installable from the hosted origin (home-screen pin,
+  offline shell via the service worker).
+- A shareable link for crew and partners to reference the workspace.
+
+What it does not unlock:
+
+- Cloud features still need operator configuration: a Supabase
+  project with `afrojam_schema.sql` applied (via Cloud Config), and
+  the encode worker host with `/etc/afrojam-worker.env`. Pages hosts
+  static files only — no backend, no secrets, no worker.
+- First load needs internet (CDN libraries: Uppy, Video.js,
+  Supabase JS, fonts).
+
+## Key SOPs
+
+### SOP-1 Ingest a camera card
+
+1. Open the live URL → **Launch Studio** (or **Start Ingest**).
+2. Drop card files onto the Footage Ingest Hub, browse My Device, or
+   import from Drive / Dropbox / OneDrive / Box / Link; capture via
+   Take Picture / Record Video / Screencast / Audio on device.
+3. Wait for "Ingest Complete — Ready for WhatsApp Handoff"; use
+   **Copy All URLs** to share delivery links.
+
+### SOP-2 Review and mark moments
+
+1. Review tab: stream the proxy (nothing downloads), or **Load Demo
+   Clip** to explore with the sample.
+2. Press **[M]** (Mark Moment) at each quote worth keeping; add
+   timecode notes.
+3. Push highlighted moments to the Shot List; export Premiere CSV,
+   DaVinci EDL, or SRT captions.
+
+### SOP-3 Word-level cut
+
+1. Load Demo Transcript or import Whisper JSON
+   (`whisper --output_format json`, or word-array JSON).
+2. Click a word to seek; click again to strike it for removal.
+3. **Apply Cuts** (Undo Cuts to revert); the cut-list goes to the
+   Shot List so the worker trims it with FFmpeg.
+
+### SOP-4 Queue platform encodes
+
+1. Distribution tab: pick platforms (Instagram, YouTube, Facebook,
+   Canva, WhatsApp) and a preset (e.g. Social Standard 1080p), or
+   accept the device-recommended download quality.
+2. **Queue Selected Encodes**; watch live status rows update via
+   Supabase Realtime as the worker finishes each render.
+3. Copy final delivery links per platform; WhatsApp handoff copies
+   formatted text for team chat.
+
+### SOP-5 Local browser encode (no upload)
+
+1. Local Encode tab → **Load Engine** (31 MB FFmpeg.wasm, fetched
+   once, only on demand — the landing page and review station never
+   download it).
+2. Pick or drag in a source clip; check each preset's size estimate
+   before committing to a render.
+3. Render entirely in-tab and download — no upload, no server, no
+   egress.
+
+### SOP-6 Update the live site
+
+1. Every shell change: bump the cache name in `sw.js`
+   (`afrojam-vN`) so installed PWAs refresh cleanly.
+2. Add a CHANGELOG entry, commit to `main`, push — Pages rebuilds
+   automatically.
+3. Verify the live URL loads and Launch Studio opens before sharing.
+4. Secrets never enter git: worker credentials live only in
+   `/etc/afrojam-worker.env` on the host; `.env*` is gitignored.
+
 ## Versioning
 
 Semantic Versioning; pre-production `0.x` until the pipeline is
